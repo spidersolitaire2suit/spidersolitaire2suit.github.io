@@ -1,0 +1,31 @@
+# ---------- Website settings ----------
+title: "Spider Solitaire 2 Suit"
+description: "Play 2-suit Spider Solitaire free in your browser and learn the rules, scoring and strategy."
+
+# Write your email between the quotes. The Contact page then appears in the footer.
+contact_email: ""
+
+# ---------- Leave everything below as it is ----------
+url: "https://spidersolitaire2suit.github.io"
+baseurl: ""
+lang: en
+timezone: Asia/Karachi
+future: true
+permalink: /blog/:title/
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+collections:
+  new_pages:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope: { path: "", type: "new_pages" }
+    values: { layout: "page" }
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "pages" }
+    values: { layout: "page" }
+exclude:
+  - README.md

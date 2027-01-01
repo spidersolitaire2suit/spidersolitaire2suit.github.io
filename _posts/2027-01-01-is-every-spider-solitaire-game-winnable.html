@@ -1,0 +1,35 @@
+---
+title: "Is Every Spider Solitaire Game Winnable? We Tested 3,200 Deals"
+seo_title: "Is Every Spider Solitaire Game Winnable? Our Test"
+description: "We gave a solver 3,260 random Spider Solitaire deals with 1, 2 and 4 suits. See how many it won and why people win far fewer."
+date: 2027-01-01 07:00:00 +0500
+image: "/assets/img/guide/spider-solitaire-finished-runs.jpg"
+image_alt: "Eight finished piles of cards with aces on top"
+cards: true
+---
+
+<p>You lost again. Was it you, or was it the cards? We wrote a program to find out.</p>
+<h2>The short answer</h2>
+<p><strong>With 1 or 2 suits, nearly every deal can be won.</strong> With 4 suits, most can.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Game</th><th scope="col">Random deals</th><th scope="col">Won by the solver</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">1 suit</th><td>1,000</td><td>999</td><td>99.9%</td></tr><tr><th scope="row">2 suits</th><td>2,000</td><td>2,000</td><td>100%</td></tr><tr><th scope="row">4 suits</th><td>260</td><td>249</td><td>95.8%</td></tr></tbody></table></div>
+<p>The solver won every single 2-suit deal we gave it. That doesn&rsquo;t prove that no lost 2-suit deal exists. It does mean they are very rare.</p>
+<h2>How the test worked</h2>
+<p>The program shuffles 104 cards and looks for a way to win. At each step it keeps the most promising positions, up to 4,000 at once, and throws the rest away. When it finds a win, it plays the whole game again to check that every move is legal.</p>
+<p>There are two things to know about the results:</p>
+<ul>
+<li><strong>It can see the face-down cards.</strong> You can&rsquo;t. This is the big difference between the solver and you.</li>
+<li><strong>It can miss a win.</strong> If it fails, a longer search might still work. So the true numbers are the same or a little higher.</li>
+</ul>
+<h2>Then why do people lose so much?</h2>
+<p>Large solitaire sites publish how often their players win:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Game</th><th scope="col">Players win</th><th scope="col">Solver wins</th></tr></thead><tbody><tr><th scope="row">1 suit</th><td>52% to 60%</td><td>99.9%</td></tr><tr><th scope="row">2 suits</th><td>17% to 33%</td><td>100%</td></tr><tr><th scope="row">4 suits</th><td>6% to 14%</td><td>96%</td></tr></tbody></table></div>
+<p>The gap is not only about skill. At the start, 94 of the 104 cards are hidden from you. You often have to choose between two moves that look the same, and only one of them works out.</p>
+<p>That is why undo helps so much. It lets you look at a hidden card, go back, and choose again.</p>
+<h2>A few more numbers</h2>
+<ul>
+<li>A new 2-suit game gives you 6.5 possible moves on average. Half of them match the suit.</li>
+<li>In about 1 deal out of 145, there is no move at all at the start. You have to deal a row at once. Even those games can often be won.</li>
+<li>A typical solver win takes 126 moves with 1 suit, 170 with 2 suits and 216 with 4 suits.</li>
+</ul>
+<h2>Play only winnable deals</h2>
+<p>In our game, press <strong>New game</strong> and choose <strong>Winnable deal</strong>. You get one of the deals that the solver has won. If you lose it, you can press <strong>Restart this game</strong> and try the same cards again. <a href="/">Play Spider Solitaire 2 Suit</a> and see if you can do what the program did.</p>

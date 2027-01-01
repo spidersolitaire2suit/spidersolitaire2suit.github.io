@@ -1,1 +1,89 @@
-<h1> spider solitaire 2 suit</h1>
+---
+layout: default
+title: "Spider Solitaire 2 Suit"
+seo_title: "Spider Solitaire 2 Suit: Play Free Online, Full Screen"
+description: "Play Spider Solitaire 2 Suit free with hints, unlimited undo and winnable deals. Stuck? Press \"Can I win?\" and a solver checks if you still can."
+game: true
+cards: true
+---
+
+<main id="main">
+{% include game.html suits=2 title="Spider Solitaire 2 Suit" %}
+<p class="keys wide">Keyboard: <kbd>←</kbd> <kbd>→</kbd> column, <kbd>Enter</kbd> move, <kbd>Space</kbd> deal, <kbd>U</kbd> undo, <kbd>R</kbd> redo, <kbd>H</kbd> hint, <kbd>N</kbd> new game, <kbd>F</kbd> full screen</p>
+<div class="container prose home">
+<h2>The sweet spot of Spider Solitaire</h2>
+<p>One suit gets easy after a few games. Four suits can eat your whole evening and still beat you. Spider Solitaire with 2 suits sits right between them: you can win it, but you have to think.</p>
+<p>The game above is ready to play. It has hints, unlimited undo, full screen, green felt and large print cards. There is nothing to download and nobody asks for your email.</p>
+
+<h2>How to play Spider Solitaire with 2 suits</h2>
+<figure class="pic"><img src="/assets/img/guide/spider-solitaire-run.webp" alt="A full run of spades from king to ace on green felt" width="800" height="488" loading="lazy"><figcaption>This is the goal: one suit, from king down to ace.</figcaption></figure>
+<p>You have 104 cards, all spades and hearts. <strong>Build eight runs from king down to ace, each in one suit.</strong> A finished run leaves the table. Clear all eight and you win.</p>
+<ol>
+<li><strong>The table.</strong> There are 10 columns. The first four have 6 cards, the other six have 5. Only the last card in each column is face up, so 44 cards start hidden.</li>
+<li><strong>Moving a card.</strong> Put it on any card that is one rank higher. The suit doesn&rsquo;t matter: a 7 can go on any 8.</li>
+<li><strong>Moving a group.</strong> Several cards move together only if they are in order <em>and</em> in the same suit.</li>
+<li><strong>Empty columns.</strong> Any card or matching group can go there.</li>
+<li><strong>The stock.</strong> No good move left? Click the stock to deal one new card onto every column. You can do this five times.</li>
+</ol>
+<p>New to the game? Our page on <a href="/how-to-play-spider-solitaire/">how to play Spider Solitaire</a> goes through a first game step by step.</p>
+
+<h2>The rule that decides 2-suit games</h2>
+<p>You are allowed to mix spades and hearts. But look at what it costs you:</p>
+<div class="ex"><div class="ex-g"><div class="ex-c" role="img" aria-label="8 of spades, 7 of spades"><span class="ex-col"><span class="card r7 s0"></span><span class="card r6 s0"></span></span></div><b>Same suit: both cards move</b></div><div class="ex-g"><div class="ex-c" role="img" aria-label="8 of hearts, 7 of spades"><span class="ex-col"><span class="card r7 s1"></span><span class="card r6 s0"></span></span></div><b>Mixed suits: only the 7 moves</b></div></div>
+<p>Every mixed pair is a small roadblock. Cards that can&rsquo;t move right now turn gray in our game, so you see the roadblocks at once. If you don&rsquo;t like that, switch it off in Options.</p>
+
+<h2>1 suit, 2 suits or 4 suits?</h2>
+<p>The table and the rules are the same. Only the number of suits changes, and that changes everything.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col"></th><th scope="col">1 suit</th><th scope="col">2 suits</th><th scope="col">4 suits</th></tr></thead><tbody><tr><th scope="row">Level</th><td>Easy</td><td>Medium</td><td>Hard</td></tr><tr><th scope="row">Suits</th><td>Spades</td><td>Spades, hearts</td><td>All four</td></tr><tr><th scope="row">Copies of each card</th><td>8</td><td>4</td><td>2</td></tr><tr><th scope="row">Wins by players*</th><td>52% to 60%</td><td>17% to 33%</td><td>6% to 14%</td></tr><tr><th scope="row">Wins by our solver**</th><td>999 of 1,000</td><td>2,000 of 2,000</td><td>249 of 260</td></tr></tbody></table></div>
+<p class="small">* Published by three large solitaire sites. The numbers differ because some count games with hints, undo and winnable deals. ** Random deals. The solver can see the face-down cards.</p>
+<p>Want to warm up? Play <a href="/spider-solitaire-1-suit/">1-suit Spider</a>. Feeling brave? Try <a href="/spider-solitaire-4-suits/">4 suits</a>.</p>
+
+<h2>Spider Solitaire 2 suit scoring</h2>
+<p>We use the classic Windows scoring. Most sites show you a score but never explain it. It is simple:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Start of the game</th><td>500</td></tr><tr><th scope="row">Every move, deal or undo</th><td>-1</td></tr><tr><th scope="row">Every finished run</th><td>+100</td></tr></tbody></table></div>
+<p>So a win is always worth <strong>1,300 points minus your moves</strong>. Win in 170 moves and you score 1,130. You can work out any game on our <a href="/spider-solitaire-scoring/">scoring page</a>.</p>
+
+<h2>7 tips that win more games</h2>
+<figure class="pic"><img src="/assets/img/guide/spider-solitaire-empty-column.webp" alt="Cards in columns with a gap in the middle on a green card table" width="800" height="488" loading="lazy"><figcaption>The gap in the middle is the most useful thing on this table.</figcaption></figure>
+<ol>
+<li><strong>Go for the short columns first.</strong> The last six have only 4 hidden cards each. They are the fastest to empty.</li>
+<li><strong>Same suit first.</strong> If a 7&spades; fits on two different 8s, choose the 8&spades;.</li>
+<li><strong>Mix suits only for a reward.</strong> A new face-up card or an empty column is worth it. Tidying up is not.</li>
+<li><strong>Mix high, not low.</strong> A mixed pile that starts with a king or queen can keep growing. One that starts with a 4 is soon stuck.</li>
+<li><strong>Keep an empty column open</strong> as long as you can. Use it to sort suits, not to park a card.</li>
+<li><strong>Clean up before you deal.</strong> Ten new cards land on top of everything.</li>
+<li><strong>Use undo to peek.</strong> Two ways to go? Try one, look at the new card, and go back if it doesn&rsquo;t help.</li>
+</ol>
+<h3>The 3-move swap</h3>
+<p>This trick alone will win you games. You have two mixed pairs and one empty column:</p>
+<div class="ex"><div class="ex-g"><div class="ex-c" role="img" aria-label="9 of spades, 8 of hearts; 9 of hearts, 8 of spades; empty column"><span class="ex-col"><span class="card r8 s0"></span><span class="card r7 s1"></span></span><span class="ex-col"><span class="card r8 s1"></span><span class="card r7 s0"></span></span><span class="ex-col"><span class="hole"></span></span></div><b>Before: both pairs are mixed</b></div><div class="ex-g"><div class="ex-c" role="img" aria-label="9 of spades, 8 of spades; 9 of hearts, 8 of hearts; empty column"><span class="ex-col"><span class="card r8 s0"></span><span class="card r7 s0"></span></span><span class="ex-col"><span class="card r8 s1"></span><span class="card r7 s1"></span></span><span class="ex-col"><span class="hole"></span></span></div><b>After 3 moves: both pairs match</b></div></div>
+<p>Move the 8&hearts; into the gap. Move the 8&spades; onto the 9&spades;. Then move the 8&hearts; onto the 9&hearts;. Both pairs match, and the column is empty again. There are more tricks like this in our <a href="/blog/spider-solitaire-2-suits-tips/">tips for 2 suits</a>.</p>
+
+<h2>Stuck? Ask &ldquo;Can I win?&rdquo;</h2>
+<figure class="pic"><img src="/assets/img/guide/spider-solitaire-finished-runs.webp" alt="Eight finished piles of cards with aces of spades and hearts on top" width="800" height="488" loading="lazy"><figcaption>Eight finished runs. Game over, in the good way.</figcaption></figure>
+<p>It is annoying to play on for ten minutes when the game was already lost. So we built a solver into the game. Press <strong>Can I win?</strong> and it checks thousands of ways to continue.</p>
+<ul>
+<li>If you can still win, it says so. It can show you the next move too.</li>
+<li>If it finds no way, it can take you back to the last point where you could still win.</li>
+</ul>
+<p>Every deal under <strong>New game, Winnable deal</strong> was won by the same solver before you got it.</p>
+
+<h2>Questions about 2-suit Spider</h2>
+<h3>Why can&rsquo;t I deal from the stock?</h3>
+<p>One of your columns is empty. In classic Spider Solitaire, every column needs at least one card before you deal. Move any card into the gap and try again. You can switch this rule off in Options.</p>
+<h3>Why won&rsquo;t my stack move together?</h3>
+<p>The cards are in the right order, but they are not all the same suit. A 7 of spades on an 8 of hearts is a legal move, but the two cards don&rsquo;t travel together afterwards.</p>
+<h3>Can you win every game of 2-suit Spider Solitaire?</h3>
+<p>Almost every one, in theory. Our solver won all 2,000 random deals that we gave it. But it can see the face-down cards, and you can&rsquo;t. That is why real players lose many games that could have been won.</p>
+<h3>What is a good win rate with 2 suits?</h3>
+<p>Large solitaire sites report that their players win between 17% and 33% of 2-suit games. If you win one game in four without much undo, you are doing well.</p>
+<h3>Which two suits are used?</h3>
+<p>Spades and hearts. One is black and one is red, so you can tell them apart quickly. There are 52 of each.</p>
+<h3>How long does one game take?</h3>
+<p>Plan 10 to 15 minutes. You can also stop in the middle. Your game is saved in your browser, and it is still there when you come back.</p>
+<h3>Do I need to download anything?</h3>
+<p>No. The game runs in the browser on your computer, tablet or phone. There is no app and no account.</p>
+</div>
+<section class="block tint" aria-labelledby="art"><div class="wide"><div class="row-head"><h2 id="art">Play smarter</h2><a href="/blog/">All articles</a></div><div class="post-list">{% for post in site.posts limit: 3 %}{% include post-card.html %}{% endfor %}</div></div></section>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can’t I deal from the stock?", "acceptedAnswer": {"@type": "Answer", "text": "One of your columns is empty. In classic Spider Solitaire, every column needs at least one card before you deal. Move any card into the gap and try again. You can switch this rule off in Options."}}, {"@type": "Question", "name": "Why won’t my stack move together?", "acceptedAnswer": {"@type": "Answer", "text": "The cards are in the right order, but they are not all the same suit. A 7 of spades on an 8 of hearts is a legal move, but the two cards don’t travel together afterwards."}}, {"@type": "Question", "name": "Can you win every game of 2-suit Spider Solitaire?", "acceptedAnswer": {"@type": "Answer", "text": "Almost every one, in theory. Our solver won all 2,000 random deals that we gave it. But it can see the face-down cards, and you can’t. That is why real players lose many games that could have been won."}}, {"@type": "Question", "name": "What is a good win rate with 2 suits?", "acceptedAnswer": {"@type": "Answer", "text": "Large solitaire sites report that their players win between 17% and 33% of 2-suit games. If you win one game in four without much undo, you are doing well."}}, {"@type": "Question", "name": "Which two suits are used?", "acceptedAnswer": {"@type": "Answer", "text": "Spades and hearts. One is black and one is red, so you can tell them apart quickly. There are 52 of each."}}, {"@type": "Question", "name": "How long does one game take?", "acceptedAnswer": {"@type": "Answer", "text": "Plan 10 to 15 minutes. You can also stop in the middle. Your game is saved in your browser, and it is still there when you come back."}}, {"@type": "Question", "name": "Do I need to download anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The game runs in the browser on your computer, tablet or phone. There is no app and no account."}}]}</script>

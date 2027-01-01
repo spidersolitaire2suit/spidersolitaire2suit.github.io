@@ -1,0 +1,16 @@
+/* One picture holds the whole deck: 13 ranks across, 4 suits down, card backs in the last row */
+.c, .card { background-image: url(../game/deck.webp); background-size: 1300% 500%; }
+.sd-board[data-deck="large"] .c { background-image: url(../game/deck-large.webp); }
+.r0 { background-position-x: 0.0000%; } .r1 { background-position-x: 8.3333%; } .r2 { background-position-x: 16.6667%; } .r3 { background-position-x: 25.0000%; } .r4 { background-position-x: 33.3333%; } .r5 { background-position-x: 41.6667%; } .r6 { background-position-x: 50.0000%; } .r7 { background-position-x: 58.3333%; } .r8 { background-position-x: 66.6667%; } .r9 { background-position-x: 75.0000%; } .r10 { background-position-x: 83.3333%; } .r11 { background-position-x: 91.6667%; } .r12 { background-position-x: 100.0000%; }
+.s0 { background-position-y: 0%; } .s1 { background-position-y: 25%; } .s2 { background-position-y: 50%; } .s3 { background-position-y: 75%; }
+.bk { background-position: 0 100%; } [data-back="1"] .bk { background-position-x: 8.3333%; } [data-back="2"] .bk { background-position-x: 16.6667%; }
+
+/* Example cards in the text */
+.ex { display: flex; flex-wrap: wrap; gap: 1.4rem 2.6rem; justify-content: center; margin: 1.3rem 0 1.6rem; padding: 1.5rem 1.2rem 1.3rem; border-radius: 14px; background: #17613f url(../game/felt.webp); background-blend-mode: soft-light; color: #fff; }
+.ex-g { text-align: center; } .ex-g > b { display: block; font: 700 1rem/1.3 var(--ui); margin: .8rem auto 0; max-width: 15rem; }
+.ex-c { display: flex; gap: .7rem; justify-content: center; align-items: flex-start; }
+.ex-col { width: 62px; display: grid; } .ex-col .card + .card { margin-top: -62px; }
+.card { display: block; width: 62px; height: 87px; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.ex-col .hole { width: 62px; height: 87px; border: 2px dashed #ffffff80; border-radius: 6px; }
+.ex.long .ex-c { flex-wrap: wrap; gap: .35rem; } .ex.long .card { width: 46px; height: 64px; }
+@media (max-width: 720px) { .ex { padding: 1.1rem .6rem; gap: 1.2rem 1.4rem; } .ex-col, .ex-col .hole, .card { width: 50px; } .card, .ex-col .hole { height: 70px; } .ex-col .card + .card { margin-top: -50px; } .ex-c { gap: .45rem; } .ex.long .card { width: 36px; height: 50px; } }

@@ -1,0 +1,18 @@
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> Free 2-suit Spider Solitaire in the browser, with hints, undo, winnable deals and a solver. Also 1-suit and 4-suit games, rules, scoring and strategy.
+
+## Play
+- [Spider Solitaire 2 Suit]({{ '/' | absolute_url }})
+- [Spider Solitaire 1 Suit]({{ '/spider-solitaire-1-suit/' | absolute_url }})
+- [Spider Solitaire 4 Suits]({{ '/spider-solitaire-4-suits/' | absolute_url }})
+
+## Learn
+- [How to play]({{ '/how-to-play-spider-solitaire/' | absolute_url }})
+- [Scoring]({{ '/spider-solitaire-scoring/' | absolute_url }})
+{% for p in site.posts %}- [{{ p.title }}]({{ p.url | absolute_url }}): {{ p.description }}
+{% endfor %}

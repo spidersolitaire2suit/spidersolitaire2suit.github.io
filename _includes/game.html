@@ -1,0 +1,54 @@
+<div class="sd" id="spider" data-suits="{{ include.suits }}" data-base="{{ '/assets/js/' | relative_url }}" role="group" aria-label="{{ include.title }} game">
+  <div class="sd-in">
+  <div class="sd-top">
+    <div class="sd-name"><h1>{{ include.title }}</h1>
+      <ul class="sd-modes" aria-label="Number of suits">
+        <li><a href="{{ '/spider-solitaire-1-suit/' | relative_url }}"{% if include.suits == 1 %} aria-current="page"{% endif %}>1 suit</a></li>
+        <li><a href="{{ '/' | relative_url }}"{% if include.suits == 2 %} aria-current="page"{% endif %}>2 suits</a></li>
+        <li><a href="{{ '/spider-solitaire-4-suits/' | relative_url }}"{% if include.suits == 4 %} aria-current="page"{% endif %}>4 suits</a></li>
+      </ul></div>
+    <dl class="sd-info">
+      <div><dt>Score</dt><dd id="sdScore">500</dd></div>
+      <div><dt>Moves</dt><dd id="sdMoves">0</dd></div>
+      <div><dt>Time</dt><dd id="sdTime">0:00</dd></div>
+      <div class="no"><dt>Game</dt><dd id="sdNo">#1</dd></div>
+    </dl>
+  </div>
+  <div class="sd-board" id="sdBoard" tabindex="0" role="application" aria-label="Spider Solitaire table. Left and right arrows choose a column, up and down choose a card, Enter moves it, Space deals new cards.">
+    <div class="sd-toast" id="sdToast"></div>
+  </div>
+  <p class="sr" id="sdLive" role="status" aria-live="polite"></p>
+  <div class="sd-tools">
+    <button type="button" id="sdNew" class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New game</span></button>
+    <button type="button" id="sdUndo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button>
+    <button type="button" id="sdRedo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Redo</span></button>
+    <button type="button" id="sdHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2V16h5v-.1c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/></svg><span>Hint</span></button>
+    <button type="button" id="sdAsk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4.500v1.500A3.500 3.500 0 0 0 8 10M16 5h3.500v1.500A3.500 3.500 0 0 1 16 10M12 13v4M8.500 20.500h7M10 17h4v3.500h-4z"/></svg><span>Can I win?</span></button>
+    <button type="button" id="sdStats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Stats</span></button>
+    <button type="button" id="sdOptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg><span>Options</span></button>
+    <button type="button" id="sdFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+  </div>
+  </div>
+  <canvas id="sdParty" aria-hidden="true"></canvas>
+  <dialog class="sd-dialog" id="dlgNew" aria-labelledby="dlgNewT">
+    <h2 id="dlgNewT">New game</h2>
+    <button type="button" class="pick" data-new="win"><b>Winnable deal</b><span>Checked by our solver. There is at least one way to win.</span></button>
+    <button type="button" class="pick" data-new="random"><b>Random deal</b><span>Any shuffle, like a real deck. Nobody checked it.</span></button>
+    <button type="button" class="pick" data-new="daily"><b>Today&rsquo;s deal</b><span id="dailyNote">One new winnable deal every day.</span></button>
+    <button type="button" class="pick" data-new="again"><b>Restart this game</b><span>The same cards again, from the beginning.</span></button>
+    <form id="sdPick" class="byno"><label for="sdPickNo">Play a game number</label><div><input id="sdPickNo" type="number" inputmode="numeric" min="1" max="999999" placeholder="1 to 999999" required><button>Play</button></div></form>
+    <div class="foot-row"><button type="button" data-close>Cancel</button></div>
+  </dialog>
+  <dialog class="sd-dialog" id="dlgOpt" aria-labelledby="dlgOptT">
+    <h2 id="dlgOptT">Options</h2>
+    <label class="row"><span>Cards</span><select id="optDeck"><option value="classic">Classic</option><option value="large">Large print</option></select></label>
+    <label class="row"><span>Table color</span><select id="optFelt"><option value="green">Green felt</option><option value="blue">Blue felt</option><option value="wine">Wine felt</option><option value="dark">Dark gray</option></select></label>
+    <label class="row"><span>Card back</span><select id="optBack"><option value="0">Navy</option><option value="1">Red</option><option value="2">Teal</option></select></label>
+    <label class="row"><span>Dim blocked cards<small>Cards that can&rsquo;t move right now turn gray.</small></span><input type="checkbox" class="switch" id="optDim"></label>
+    <label class="row"><span>Deal with empty columns<small>An easier house rule. Classic rules don&rsquo;t allow it.</small></span><input type="checkbox" class="switch" id="optRelax"></label>
+    <label class="row"><span>Sound</span><input type="checkbox" class="switch" id="optSound"></label>
+    <div class="foot-row"><button type="button" class="main" data-close>Done</button></div>
+  </dialog>
+  <dialog class="sd-dialog" id="dlgInfo" aria-labelledby="dlgInfoT"><h2 id="dlgInfoT"></h2><div id="dlgInfoB"></div><div class="foot-row" id="dlgInfoF"></div></dialog>
+  <noscript><p class="nojs">Please turn on JavaScript in your browser to play Spider Solitaire.</p></noscript>
+</div>

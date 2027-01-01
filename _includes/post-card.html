@@ -1,0 +1,6 @@
+<article class="post-card">
+  {% if post.image and post.image != "" %}<img src="{{ post.image | relative_url }}" alt="" width="1200" height="630" loading="lazy">{% endif %}
+  <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+  <p>{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</p>
+  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+</article>

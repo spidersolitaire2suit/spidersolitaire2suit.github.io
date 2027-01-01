@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+<main id="main" class="container">
+  <article class="sheet prose">
+    <p class="crumbs"><a href="{{ '/blog/' | relative_url }}">&larr; All articles</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      &middot; {{ mins }} min read{% if page.author %} &middot; By {{ page.author }}{% endif %}
+    </p>
+    {% if page.image and page.image != "" %}<img class="post-cover" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">{% endif %}
+    {{ content }}
+    <div class="share"><button type="button" id="copyLink" data-url="{{ page.url | absolute_url }}" data-title="{{ page.title | escape }}">Share this article</button></div>
+  </article>
+  <p class="play-cta"><a class="btn btn-primary" href="{{ '/' | relative_url }}">Play Spider Solitaire 2 Suit</a></p>
+  {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
+  {% if others.size > 0 %}
+  <section class="block" aria-labelledby="more-title">
+    <h2 id="more-title">More articles</h2>
+    <div class="post-list">{% for post in others limit: 2 %}{% include post-card.html %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</main>

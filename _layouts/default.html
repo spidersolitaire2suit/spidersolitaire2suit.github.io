@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- if page.seo_title -%}{%- assign meta_title = page.seo_title -%}
+  {%- elsif page.title -%}{%- assign meta_title = page.title | append: " | " | append: site.title -%}
+  {%- else -%}{%- assign meta_title = site.title -%}{%- endif -%}
+  {%- if page.description -%}{%- assign meta_desc = page.description -%}
+  {%- elsif page.excerpt -%}{%- assign meta_desc = page.excerpt | strip_html | strip_newlines | truncate: 155 -%}
+  {%- else -%}{%- assign meta_desc = site.description -%}{%- endif -%}
+  {%- if page.image and page.image != "" -%}{%- assign meta_img = page.image | absolute_url -%}
+  {%- else -%}{%- assign meta_img = "/assets/img/share.jpg" | absolute_url -%}{%- endif -%}
+  {%- assign meta_url = page.url | replace: "index.html", "" | absolute_url | replace: "http://", "https://" %}
+  <title>{{ meta_title | escape }}</title>
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {% if page.noindex or page.needs_email and site.contact_email == '' %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ meta_url }}">{% endif %}
+  <meta name="theme-color" content="#0b241b">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ meta_url }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:image" content="{{ meta_img }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Blog" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/gabarito.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/hanken.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.game or page.cards %}<link rel="stylesheet" href="{{ '/assets/css/cards.css' | relative_url }}">{% endif %}
+  {% if page.game %}<link rel="stylesheet" href="{{ '/assets/css/game.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/game/deck.webp' | relative_url }}" as="image" type="image/webp">{% endif %}
+  {% if page.game %}
+  <script type="application/ld+json">
+  [{% if page.url == "/" or page.url == "/index.html" %}{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }}
+  },{% endif %}{
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "WebApplication"],
+    "name": {{ page.title | jsonify }},
+    "url": {{ meta_url | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "genre": ["Card Game", "Solitaire"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }]
+  </script>
+  {% elsif page.layout == "post" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+    "mainEntityOfPage": {{ meta_url | jsonify }},
+    "author": { "@type": {% if page.author %}"Person"{% else %}"Organization"{% endif %}, "name": {{ page.author | default: site.title | jsonify }} },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} }
+  }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wide header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#f6c445"/><g fill="none" stroke="#14231d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 15 8.500 12 6 7M13.500 17.500 7 17 4.500 13.500M13.500 20 7.500 22 5 26M14.500 22 10.500 25.500 10 30M20 15l5.500-3L28 7M20.500 17.500 27 17l2.500-3.500M20.500 20l6 2 2.500 4M19.500 22l4 3.500.5 4.500"/></g><ellipse cx="17" cy="20" rx="4" ry="5" fill="#14231d"/><circle cx="17" cy="13.500" r="2.900" fill="#14231d"/></svg>{{ site.title }}</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Play</a></li>
+          <li><a href="{{ '/how-to-play-spider-solitaire/' | relative_url }}"{% if page.url == "/how-to-play-spider-solitaire/" %} aria-current="page"{% endif %}>How to play</a></li>
+          <li><a href="{{ '/spider-solitaire-1-suit/' | relative_url }}"{% if page.url == "/spider-solitaire-1-suit/" %} aria-current="page"{% endif %}>1 suit</a></li>
+          <li><a href="{{ '/spider-solitaire-4-suits/' | relative_url }}"{% if page.url == "/spider-solitaire-4-suits/" %} aria-current="page"{% endif %}>4 suits</a></li>
+          <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains "/blog/" %} aria-current="page"{% endif %}>Tips</a></li>
+          {% for p in site.new_pages %}{% if p.show_in_menu %}<li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.menu_name | default: p.title }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </nav>
+      <a class="btn btn-primary" href="{{ '/' | relative_url }}">Play free</a>
+    </div>
+  </header>
+
+  {{ content }}
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div class="foot">
+        <div><a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a><p>Free Spider Solitaire in your browser. No download and no account.</p></div>
+        <div><h2>Play</h2><ul><li><a href="{{ '/' | relative_url }}">2 suits (medium)</a></li><li><a href="{{ '/spider-solitaire-1-suit/' | relative_url }}">1 suit (easy)</a></li><li><a href="{{ '/spider-solitaire-4-suits/' | relative_url }}">4 suits (hard)</a></li></ul></div>
+        <div><h2>Learn</h2><ul><li><a href="{{ '/how-to-play-spider-solitaire/' | relative_url }}">How to play</a></li><li><a href="{{ '/spider-solitaire-scoring/' | relative_url }}">Scoring</a></li><li><a href="{{ '/blog/' | relative_url }}">Tips and articles</a></li>{% for p in site.new_pages %}<li><a href="{{ p.url | relative_url }}">{{ p.menu_name | default: p.title }}</a></li>{% endfor %}</ul></div>
+        <div><h2>This site</h2><ul><li><a href="{{ '/about/' | relative_url }}">About us</a></li>{% if site.contact_email != '' %}<li><a href="{{ '/contact/' | relative_url }}">Contact us</a></li>{% endif %}<li><a href="{{ '/accessibility/' | relative_url }}">Accessibility</a></li><li><a href="{{ '/privacy-policy/' | relative_url }}">Privacy policy</a></li><li><a href="{{ '/cookie-policy/' | relative_url }}">Cookie policy</a></li><li><a href="{{ '/terms/' | relative_url }}">Terms of use</a></li><li><a href="{{ '/disclaimer/' | relative_url }}">Disclaimer</a></li></ul></div>
+      </div>
+      <small>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. For entertainment only.</small>
+    </div>
+  </footer>
+  {% if page.layout == "post" %}<script src="{{ '/assets/js/share.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.calc %}<script src="{{ '/assets/js/score-calculator.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.game %}<script src="{{ '/assets/js/spider-engine.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/spider-deals.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/spider-ui.js' | relative_url }}" defer></script>{% endif %}
+</body>
+</html>

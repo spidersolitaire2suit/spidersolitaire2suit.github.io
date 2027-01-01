@@ -1,0 +1,30 @@
+---
+title: "Spider Solitaire Scoring"
+seo_title: "Spider Solitaire Scoring Explained, With a Calculator"
+description: "How is a Spider Solitaire score calculated? See the 500-point rule, work out your own score and learn what a high score looks like."
+permalink: /spider-solitaire-scoring/
+cards: true
+calc: true
+updated: 2027-01-01
+---
+
+<p>Spider Solitaire starts you with 500 points. That number goes down with each move, which surprises many players. Here is the whole system.</p>
+<h2>The classic Windows rules</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">You start the game</th><td>500</td></tr><tr><th scope="row">You move a card or a group</th><td>-1</td></tr><tr><th scope="row">You deal a row from the stock</th><td>-1</td></tr><tr><th scope="row">You undo</th><td>-1</td></tr><tr><th scope="row">You finish a run from king to ace</th><td>+100</td></tr></tbody></table></div>
+<p>Moving a group of ten cards costs one point, the same as moving one card. Time doesn&rsquo;t count.</p>
+<h2>Work out a score</h2>
+<div class="calc" id="calc"><div class="in"><label>Moves, deals and undos<input type="number" id="cMoves" min="0" max="5000" value="170" inputmode="numeric"></label><label>Finished runs (0 to 8)<input type="number" id="cRuns" min="0" max="8" value="8" inputmode="numeric"></label></div><output id="cOut" for="cMoves cRuns"><b>1130</b>500 - 170 + 8 &times; 100</output></div>
+<h2>What is the highest score?</h2>
+<p>If you win, you have eight runs and 800 extra points. So a win is worth <strong>1,300 points minus your moves</strong>. Nobody can reach 1,300, because you need moves to win.</p>
+<p>Our solver shows what is possible. These are its typical wins on random deals:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Game</th><th scope="col">Moves in a typical win</th><th scope="col">Score</th></tr></thead><tbody><tr><th scope="row"><a href="/spider-solitaire-1-suit/">1 suit</a></th><td>126</td><td>1,174</td></tr><tr><th scope="row"><a href="/">2 suits</a></th><td>170</td><td>1,130</td></tr><tr><th scope="row"><a href="/spider-solitaire-4-suits/">4 suits</a></th><td>216</td><td>1,084</td></tr></tbody></table></div>
+<p>The solver sees the hidden cards, and it never needs undo. With 2 suits, anything above 1,000 is a good score for a person.</p>
+<h2>How to score more</h2>
+<ul>
+<li><strong>Win first.</strong> One finished run is worth 100 moves. Never skip a useful move to save a point.</li>
+<li><strong>Move groups, not single cards.</strong> Runs in one suit save you many moves.</li>
+<li><strong>Think before you click.</strong> A move and its undo cost two points together.</li>
+</ul>
+<h2>Why other games show a different score</h2>
+<p>There is no official rule for computer scoring. Some apps give 150 or 200 points for a run when you play with more suits. Others count in their own way. Compare scores only inside the same game.</p>
+<p>Ready to beat your best? <a href="/">Play Spider Solitaire 2 Suit</a>.</p>
